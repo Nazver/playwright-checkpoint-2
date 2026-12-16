@@ -4,23 +4,27 @@ export class CartPage {
   }
 
   async addProduct(name) {
-    // BEGIN
-    // END
+    await this.page
+      .getByRole('link')
+      .filter({ has: this.page.getByRole('heading', { name, exact: true }) })
+      .click();
+    await this.page.getByRole('heading', { level: 1, name, exact: true }).waitFor();
+    await this.page.getByRole('button', { name: 'Add to cart' }).click();
   }
 
   async open() {
-    // BEGIN
-    // END
+    await this.page.getByRole('link', { name: 'Cart', exact: true }).click();
   }
 
   async removeProduct(name) {
-    // BEGIN
-    // END
+    const row = this.page
+      .getByRole('listitem')
+      .filter({ has: this.page.getByRole('button', { name: 'Delete' }) })
+      .filter({ hasText: name });
+    await row.getByRole('button', { name: 'Delete' }).click();
   }
 
   async clear() {
-    // BEGIN
-    // END
+    await this.page.getByRole('button', { name: 'Clear cart' }).click();
   }
 }
-
